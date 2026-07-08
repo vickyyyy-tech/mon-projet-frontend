@@ -1,0 +1,115 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Gestion des partenaires</h1>
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="bi bi-plus-lg me-2"></i>Nouveau partenaire
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Rechercher par nom..." [(ngModel)]="searchTerm">
+    </div>
+  </div>
+  
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+
+  <!-- Tableau des partenaires -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Description</th>
+          <th>Actions</th>
+          <th>Logo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let partenaire of filteredPartenaires">
+          <td data-label="ID">{{ partenaire.id }}</td>
+          <td data-label="Nom">{{ partenaire.nom }}</td>
+          <td data-label="Description">{{ partenaire.description | slice:0:50 }}{{ partenaire.description?.length > 50 ? '...' : '' }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" (click)="openEditModal(partenaire)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-outline-danger" (click)="deletePartenaire(partenaire.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+          <td data-label="Logo">
+            <img *ngIf="partenaire.photo" [src]="getImageUrl(partenaire.photo)" style="width: 50px; height: 50px; object-fit: cover;">
+            <span *ngIf="!partenaire.photo">-</span>
+          </td>
+        </tr>
+        <tr *ngIf="filteredPartenaires.length === 0">
+          <td colspan="5" class="text-center">Aucun partenaire trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal de création/édition -->
+<div class="modal fade" id="partenaireModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="partenaireForm" (ngSubmit)="onSubmit()">
+          <!-- Nom -->
+          <div class="mb-3">
+            <label class="form-label">Nom *</label>
+            <input type="text" class="form-control" formControlName="nom">
+            <div *ngIf="nom?.invalid && nom?.touched" class="text-danger">
+              Le nom est requis.
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description *</label>
+            <textarea rows="4" class="form-control" formControlName="description"></textarea>
+            <div *ngIf="description?.invalid && description?.touched" class="text-danger">
+              La description est requise.
+            </div>
+          </div>
+
+          <!-- Logo (photo) -->
+          <div class="mb-3">
+            <label class="form-label">Logo</label>
+            <input type="file" class="form-control" (change)="onImageSelected($event)" accept="image/*">
+            <div *ngIf="imagePreview" class="mt-2">
+              <img [src]="imagePreview" style="max-height: 100px;">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="partenaireForm.invalid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isSubmitting ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

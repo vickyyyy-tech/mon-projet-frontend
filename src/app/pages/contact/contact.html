@@ -1,0 +1,113 @@
+<div class="container py-5">
+  <div class="row g-5">
+    <!-- Colonne coordonnées -->
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-lg rounded-4 h-100 overflow-hidden">
+        <div class="card-header bg-primary text-white text-center py-4" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border-bottom: none;">
+          <i class="bi bi-envelope-paper fs-1"></i>
+          <h3 class="mt-2 mb-0">Nos coordonnées</h3>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div *ngIf="loadingInfo" class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Chargement...</span>
+            </div>
+          </div>
+          <div *ngIf="!loadingInfo && contactInfo">
+            <div class="d-flex align-items-center mb-4">
+              <i class="bi bi-envelope-fill text-primary fs-3 me-3"></i>
+              <div>
+                <small class="text-muted d-block">Email</small>
+                <span class="fw-semibold">{{ contactInfo.email }}</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+              <i class="bi bi-telephone-fill text-primary fs-3 me-3"></i>
+              <div>
+                <small class="text-muted d-block">Téléphone</small>
+                <span class="fw-semibold">{{ contactInfo.telephone }}</span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center mb-4">
+              <i class="bi bi-geo-alt-fill text-primary fs-3 me-3"></i>
+              <div>
+                <small class="text-muted d-block">Adresse</small>
+                <span class="fw-semibold">{{ contactInfo.adresse }}</span>
+              </div>
+            </div>
+          </div>
+          <hr class="my-4">
+          <h5 class="text-primary mb-3">Suivez‑nous</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-primary fs-4" target="_blank"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-primary fs-4" target="_blank"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-primary fs-4" target="_blank"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-primary fs-4" target="_blank"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne formulaire -->
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-lg rounded-4 h-100 overflow-hidden">
+        <div class="card-header bg-primary text-white text-center py-4" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border-bottom: none;">
+          <i class="bi bi-chat-dots fs-1"></i>
+          <h3 class="mt-2 mb-0">Envoyez‑nous un message</h3>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div *ngIf="successMessage" class="alert alert-success rounded-3">{{ successMessage }}</div>
+          <div *ngIf="errorMessage" class="alert alert-danger rounded-3">{{ errorMessage }}</div>
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="nom" class="form-label fw-semibold">Nom complet</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="nom" formControlName="nom"
+                     [class.is-invalid]="contactForm.get('nom')?.invalid && contactForm.get('nom')?.touched">
+              <div *ngIf="contactForm.get('nom')?.invalid && contactForm.get('nom')?.touched" class="invalid-feedback">
+                Le nom est requis.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label fw-semibold">Adresse email</label>
+              <input type="email" class="form-control form-control-lg rounded-3" id="email" formControlName="email"
+                     [class.is-invalid]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+              <div *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched" class="invalid-feedback">
+                <span *ngIf="contactForm.get('email')?.errors?.['required']">L'email est requis.</span>
+                <span *ngIf="contactForm.get('email')?.errors?.['email']">Format invalide.</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="sujet" class="form-label fw-semibold">Sujet</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="sujet" formControlName="sujet"
+                     [class.is-invalid]="contactForm.get('sujet')?.invalid && contactForm.get('sujet')?.touched">
+              <div *ngIf="contactForm.get('sujet')?.invalid && contactForm.get('sujet')?.touched" class="invalid-feedback">
+                Le sujet est requis.
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="message" class="form-label fw-semibold">Message</label>
+              <textarea rows="5" class="form-control rounded-3" id="message" formControlName="message"
+                        [class.is-invalid]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
+              <div *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched" class="invalid-feedback">
+                Le message est requis.
+              </div>
+            </div>
+
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary py-3 rounded-3 fw-bold shadow-sm"
+                      [disabled]="contactForm.invalid || isSending"
+                      style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border: none;">
+                <span *ngIf="isSending" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isSending ? 'Envoi en cours...' : 'Envoyer le message' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

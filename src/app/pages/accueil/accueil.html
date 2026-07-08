@@ -1,0 +1,122 @@
+<!-- Hero section avec effet de parallaxe léger -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container h-100">
+    <div class="row h-100 align-items-center">
+      <div class="col-lg-8 text-white">
+        <h1 class="display-3 fw-bold mb-4 animate-fade-up">
+          Société Mathématique du Mali
+        </h1>
+        <p class="lead fs-4 mb-5 animate-fade-up animation-delay-1">
+          Promouvoir les mathématiques, soutenir la recherche et former la relève scientifique.
+        </p>
+        <a routerLink="/publications" class="btn btn-light btn-lg px-5 py-3 rounded-pill shadow animate-fade-up animation-delay-2">
+          Découvrir nos publications <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section mission / valeurs -->
+<section class="mission-section py-5">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-4">
+        <div class="card border-0 bg-transparent">
+          <i class="bi bi-megaphone fs-1 text-primary"></i>
+          <h3 class="mt-3">Vulgarisation</h3>
+          <p>Diffuser les mathématiques auprès du grand public.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 bg-transparent">
+          <i class="bi bi-mortarboard fs-1 text-primary"></i>
+          <h3 class="mt-3">Formation</h3>
+          <p>Former les jeunes chercheurs et enseignants.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 bg-transparent">
+          <i class="bi bi-globe2 fs-1 text-primary"></i>
+          <h3 class="mt-3">Rayonnement</h3>
+          <p>Renforcer les collaborations internationales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Dernières publications -->
+<section class="publications-section py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-primary">Dernières publications</h2>
+      <p class="lead">Découvrez les actualités et articles récents de la S2M.</p>
+    </div>
+
+    <!-- Chargement -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="error" class="alert alert-danger text-center">
+      {{ error }}
+    </div>
+
+    <!-- Grille des publications -->
+    <div *ngIf="!loading && !error" class="row g-4">
+      <div *ngFor="let pub of publications" class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 hover-lift">
+          <img *ngIf="pub.cover_image" [src]=" getImageUrl(pub.cover_image)" class="card-img-top" alt="{{ pub.titre }}" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary fw-semibold">{{ pub.titre }}</h5>
+            <p class="card-text text-secondary">
+              {{ (pub.description?.length > 120) ? (pub.description | slice:0:120) + '...' : pub.description }}
+            </p>
+            <a [routerLink]="['/publication', pub.id]" class="btn btn-outline-primary mt-auto align-self-start">
+              Lire la suite <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+          </div>
+          <div class="card-footer bg-transparent border-0 text-muted small">
+            <i class="bi bi-calendar-event me-1"></i> {{ pub.date_publication | date:'dd MMMM yyyy' }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Si aucune publication -->
+      <div *ngIf="publications.length === 0" class="col-12 text-center py-5">
+        <i class="bi bi-newspaper fs-1 text-muted"></i>
+        <p class="mt-3">Aucune publication pour le moment.</p>
+      </div>
+    </div>
+
+    <!-- Bouton voir plus -->
+    <div *ngIf="!loading && !error && publications.length > 0" class="text-center mt-5">
+      <a routerLink="/publications" class="btn btn-primary btn-lg rounded-pill px-5">
+        Voir toutes les publications <i class="bi bi-arrow-right ms-2"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Section appel à l'action -->
+<section class="cta-section py-5">
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="fw-bold">Rejoignez notre communauté</h2>
+        <p class="lead mb-4">Soyez acteur de la promotion des mathématiques au Mali.</p>
+        <a routerLink="/register" class="btn btn-primary btn-lg rounded-pill px-5 me-3">
+          Devenir membre <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+        <a routerLink="/contact" class="btn btn-outline-primary btn-lg rounded-pill px-5">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

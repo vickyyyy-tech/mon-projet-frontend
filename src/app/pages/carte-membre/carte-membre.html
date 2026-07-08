@@ -1,0 +1,81 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <!-- Titre avec animation -->
+      <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-primary">Ma carte membre</h1>
+        <p class="lead text-secondary">Votre sésame pour accéder aux avantages de la S2M</p>
+        <hr class="my-4 w-25 mx-auto">
+      </div>
+
+      <!-- États de chargement / erreur -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger shadow-sm rounded-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+
+      <div *ngIf="successMessage" class="alert alert-success shadow-sm rounded-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+      </div>
+
+      <!-- Si la carte existe -->
+      <div *ngIf="carte && !loading" class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-primary text-white text-center py-4" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border-bottom: none;">
+          <i class="bi bi-credit-card fs-1"></i>
+          <h3 class="mt-2 mb-0">Carte de membre</h3>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div class="row g-3">
+            <div class="col-6">
+              <p class="text-muted mb-1">Numéro</p>
+              <p class="fw-semibold fs-5">{{ carte.matricule }}</p>
+            </div>
+            <div class="col-6">
+              <p class="text-muted mb-1">Titre</p>
+              <p class="fw-semibold fs-5">{{ carte.titre }}</p>
+            </div>
+            <div class="col-6">
+              <p class="text-muted mb-1">Nom</p>
+              <p class="fw-semibold">{{ carte.nom }}</p>
+            </div>
+            <div class="col-6">
+              <p class="text-muted mb-1">Prénom</p>
+              <p class="fw-semibold">{{ carte.prenom }}</p>
+            </div>
+            <div class="col-12">
+              <p class="text-muted mb-1">Spécialité</p>
+              <p class="fw-semibold">{{ carte.specialite }}</p>
+            </div>
+            <div class="col-12">
+              <p class="text-muted mb-1">Date de création</p>
+              <p class="fw-semibold">{{ carte.created_at | date:'dd/MM/yyyy' }}</p>
+            </div>
+          </div>
+          <hr class="my-4">
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-danger py-2 rounded-3" (click)="deleteCarte()">
+              <i class="bi bi-trash me-2"></i>Supprimer ma carte
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Si la carte n'existe pas -->
+      <div *ngIf="!carte && !loading" class="card border-0 shadow-lg rounded-4 text-center">
+        <div class="card-body p-5">
+          <i class="bi bi-credit-card text-secondary" style="font-size: 4rem;"></i>
+          <h3 class="mt-4 fw-light">Vous n'avez pas encore de carte membre</h3>
+          <p class="text-muted">Générez votre carte pour bénéficier des avantages adhérents.</p>
+          <button class="btn btn-primary mt-3 px-4 py-2 rounded-3 shadow-sm" (click)="createCarte()">
+            <i class="bi bi-plus-circle me-2"></i>Générer ma carte
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

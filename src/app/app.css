@@ -1,0 +1,292 @@
+/* Variables */
+:root {
+  --gradient-start: #3b82f6;    /* Bleu vif */
+  --gradient-end: #1e3a8a;      /* Bleu profond */
+  --sidebar-bg: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  --sidebar-hover: rgba(255,255,255,0.15);
+  --text-light: #ffffff;
+  --text-muted: rgba(255,255,255,0.8);
+  --content-bg: #f0f4fa;
+  --shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Layout global */
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--content-bg);
+  transition: all 0.3s ease;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background: var(--sidebar-bg);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  box-shadow: var(--shadow);
+  transition: width 0.3s ease;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.app-wrapper.sidebar-collapsed .sidebar {
+  width: 80px;
+}
+
+.sidebar-header {
+  padding: 1.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  white-space: nowrap;
+}
+
+.brand-mini {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  width: 100%;
+  text-align: center;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.toggle-btn:hover {
+  background: var(--sidebar-hover);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1rem 0;
+  overflow-y: auto;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  margin: 0.5rem 1rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.nav-link i {
+  font-size: 1.5rem;
+  min-width: 2rem;
+  text-align: center;
+  margin-right: 1rem;
+}
+
+.nav-link span {
+  color: white !important;
+  opacity: 1 !important;
+  display: inline-block !important;
+}
+
+.app-wrapper.sidebar-collapsed .nav-link span {
+  opacity: 0;
+  width: 0;
+  display: none;
+}
+
+.nav-link:hover, .nav-link.active {
+  background-color: var(--sidebar-hover);
+  color: white;
+  transform: translateX(5px);
+}
+
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Contenu principal */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+}
+
+.app-wrapper.sidebar-collapsed .main-content {
+  margin-left: 80px;
+}
+
+/* Responsive */
+/* Responsive pour tablettes et petits écrans */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 80px; /* largeur par défaut réduite */
+  }
+  /* Quand le sidebar est replié (collapsed) : on cache le texte */
+  .app-wrapper.sidebar-collapsed .sidebar .brand,
+  .app-wrapper.sidebar-collapsed .sidebar-footer,
+  .app-wrapper.sidebar-collapsed .sidebar .nav-link span {
+    display: none;
+  }
+  /* Quand le sidebar est déplié : on affiche le texte */
+  .app-wrapper:not(.sidebar-collapsed) .sidebar .brand,
+  .app-wrapper:not(.sidebar-collapsed) .sidebar-footer,
+  .app-wrapper:not(.sidebar-collapsed) .sidebar .nav-link span {
+    display: block; /* pour brand et footer */
+    display: inline-block; /* pour les spans des liens */
+  }
+  /* Le mini-logo est toujours visible quand replié */
+  .sidebar .brand-mini {
+    display: block;
+  }
+  /* Largeur du contenu principal */
+  .main-content {
+    margin-left: 80px;
+  }
+  /* Ajustement de la largeur du sidebar selon l'état */
+  .app-wrapper.sidebar-collapsed .sidebar {
+    width: 80px;
+  }
+  .app-wrapper:not(.sidebar-collapsed) .sidebar {
+    width: 280px;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar {
+    width: 60px;
+  }
+  .nav-link i {
+    font-size: 1.3rem;
+    margin-right: 0;
+  }
+  .main-content {
+    margin-left: 60px;
+    padding: 1rem;
+  }
+}
+/* Bouton menu mobile */
+.mobile-menu-btn {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1100;
+  background: var(--gradient-start);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-btn:hover {
+  transform: scale(1.1);
+  background: var(--gradient-end);
+}
+
+/* Overlay semi-transparent quand le menu est ouvert (optionnel) */
+.app-wrapper.mobile-sidebar-open::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 900;
+  pointer-events: none;
+}
+
+/* Styles spécifiques pour mobile */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  /* Sidebar caché par défaut sur mobile */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    width: 280px !important; /* largeur normale quand ouvert */
+    box-shadow: none;
+  }
+
+  .app-wrapper.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow);
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding-top: 5rem; /* pour éviter que le contenu soit caché sous le bouton */
+  }
+
+  /* Ajustement des liens pour mobile */
+  .sidebar .nav-link span {
+    display: inline-block !important; /* on veut voir le texte quand le menu est ouvert */
+    opacity: 1;
+  }
+
+  .sidebar .brand {
+    display: block !important; /* on veut voir le logo aussi */
+  }
+
+  .sidebar-footer {
+    display: block !important;
+  }
+
+  /* Cacher le bouton de rétraction sur mobile (inutile) */
+  .toggle-btn {
+    display: none;
+  }
+}

@@ -1,0 +1,121 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <!-- En-tête avec dégradé -->
+        <div class="card-header bg-primary text-white text-center py-4" style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border-bottom: none;">
+          <h2 class="display-6 fw-bold mb-0">Devenir membre</h2>
+          <p class="lead mt-2 mb-0">Rejoignez la Société Mathématique du Mali</p>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <p class="text-secondary text-center mb-4">Votre demande sera examinée par notre équipe.</p>
+
+          <!-- Messages -->
+          <div *ngIf="successMessage" class="alert alert-success rounded-3">{{ successMessage }}</div>
+          <div *ngIf="errorMessage" class="alert alert-danger rounded-3">{{ errorMessage }}</div>
+
+          <!-- Formulaire -->
+          <form [formGroup]="adhesionForm" (ngSubmit)="onSubmit()">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <label for="nom" class="form-label fw-semibold">Nom *</label>
+                <input type="text" class="form-control form-control-lg rounded-3" id="nom" formControlName="nom"
+                       [class.is-invalid]="nom?.invalid && nom?.touched"
+                       placeholder="Votre nom">
+                <div *ngIf="nom?.invalid && nom?.touched" class="invalid-feedback">Le nom est requis.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="prenom" class="form-label fw-semibold">Prénom *</label>
+                <input type="text" class="form-control form-control-lg rounded-3" id="prenom" formControlName="prenom"
+                       [class.is-invalid]="prenom?.invalid && prenom?.touched"
+                       placeholder="Votre prénom">
+                <div *ngIf="prenom?.invalid && prenom?.touched" class="invalid-feedback">Le prénom est requis.</div>
+              </div>
+            </div>
+
+            <div class="row g-4 mt-2">
+              <div class="col-md-6">
+                <label for="email" class="form-label fw-semibold">Email *</label>
+                <input type="email" class="form-control form-control-lg rounded-3" id="email" formControlName="email"
+                       [class.is-invalid]="email?.invalid && email?.touched"
+                       placeholder="exemple@domaine.com">
+                <div *ngIf="email?.invalid && email?.touched" class="invalid-feedback">
+                  <span *ngIf="email?.errors?.['required']">L'email est requis.</span>
+                  <span *ngIf="email?.errors?.['email']">Format invalide.</span>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="telephone" class="form-label fw-semibold">Téléphone *</label>
+                <input type="tel" class="form-control form-control-lg rounded-3" id="telephone" formControlName="telephone"
+                       [class.is-invalid]="telephone?.invalid && telephone?.touched"
+                       placeholder="Numéro de téléphone">
+                <div *ngIf="telephone?.invalid && telephone?.touched" class="invalid-feedback">Le téléphone est requis.</div>
+              </div>
+            </div>
+
+            <div class="row g-4 mt-2">
+              <div class="col-md-6">
+                <label for="date_naissance" class="form-label fw-semibold">Date de naissance *</label>
+                <input type="date" class="form-control form-control-lg rounded-3" id="date_naissance" formControlName="date_naissance"
+                       [class.is-invalid]="date_naissance?.invalid && date_naissance?.touched">
+                <div *ngIf="date_naissance?.invalid && date_naissance?.touched" class="invalid-feedback">
+                  La date de naissance est requise.
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label for="specialite_id" class="form-label fw-semibold">Spécialité *</label>
+                <select class="form-select form-select-lg rounded-3" id="specialite_id" formControlName="specialite_id"
+                        [class.is-invalid]="specialite_id?.invalid && specialite_id?.touched">
+                  <option value="" disabled>Choisissez votre spécialité</option>
+                  <option *ngFor="let spec of specialites" [value]="spec.id">{{ spec.nom }}</option>
+                </select>
+                <div *ngIf="specialite_id?.invalid && specialite_id?.touched" class="invalid-feedback">La spécialité est requise.</div>
+              </div>
+            </div>
+
+            <!-- Fichiers -->
+            <div class="mt-4">
+              <label class="form-label fw-semibold mb-3">Pièces à joindre</label>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="photo" class="form-label">Photo (format image) *</label>
+                  <input type="file" class="form-control rounded-3" id="photo" accept="image/*" (change)="onFileSelected($event, 'photo')"
+                         [class.is-invalid]="filesError['photo']">
+                  <div *ngIf="filesError['photo']" class="invalid-feedback">{{ filesError['photo'] }}</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="diplome" class="form-label">Diplôme (PDF, image) *</label>
+                  <input type="file" class="form-control rounded-3" id="diplome" accept=".pdf,image/*" (change)="onFileSelected($event, 'diplome')"
+                         [class.is-invalid]="filesError['diplome']">
+                  <div *ngIf="filesError['diplome']" class="invalid-feedback">{{ filesError['diplome'] }}</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="cv" class="form-label">CV (PDF, image) *</label>
+                  <input type="file" class="form-control rounded-3" id="cv" accept=".pdf,image/*" (change)="onFileSelected($event, 'cv')"
+                         [class.is-invalid]="filesError['cv']">
+                  <div *ngIf="filesError['cv']" class="invalid-feedback">{{ filesError['cv'] }}</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="acte_naissance" class="form-label">Acte de naissance (PDF, image) *</label>
+                  <input type="file" class="form-control rounded-3" id="acte_naissance" accept=".pdf,image/*" (change)="onFileSelected($event, 'acte_naissance')"
+                         [class.is-invalid]="filesError['acte_naissance']">
+                  <div *ngIf="filesError['acte_naissance']" class="invalid-feedback">{{ filesError['acte_naissance'] }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-bold shadow-sm"
+                      [disabled]="adhesionForm.invalid || isSubmitting"
+                      style="background: linear-gradient(135deg, #3b82f6, #1e3a8a); border: none;">
+                <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+                {{ isSubmitting ? 'Envoi en cours...' : 'Envoyer ma demande' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

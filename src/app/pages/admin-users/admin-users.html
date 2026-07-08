@@ -1,0 +1,97 @@
+<div class="container py-4">
+  <h1 class="text-primary mb-4">Gestion des utilisateurs</h1>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div class="row mb-4">
+  <div class="col-md-6">
+    <input type="text" class="form-control" placeholder="Rechercher par nom, prénom ou email..." [(ngModel)]="searchTerm">
+  </div>
+</div>
+
+  <!-- Tableau -->
+  <div class="table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Email</th>
+        <th>Titre</th>
+        <th>Spécialité</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of filteredUsers">
+        <td data-label="ID">{{ user.id }}</td>
+        <td data-label="Nom">{{ user.nom }}</td>
+        <td data-label="Prénom">{{ user.prenom }}</td>
+        <td data-label="Email">{{ user.email }}</td>
+        <td data-label="Titre">{{ user.titre?.nom || '-' }}</td>
+        <td data-label="Spécialité">{{ user.specialite?.nom || '-' }}</td>
+        <td data-label="Statut">
+          <span *ngIf="!user.is_active" class="badge bg-secondary">Inactif</span>
+          <span *ngIf="user.is_active && !user.is_bannish" class="badge bg-success">Actif</span>
+          <span *ngIf="user.is_bannish" class="badge bg-danger">Banni</span>
+        </td>
+        <td data-label="Actions" class="actions-cell">
+          <div class="btn-group btn-group-sm">
+            <button *ngIf="!user.is_bannish && user.is_active" class="btn btn-warning" (click)="deactivateUser(user.id)">Désactiver</button>
+            <button *ngIf="!user.is_active && !user.is_bannish" class="btn btn-success" (click)="activateUser(user.id)">Activer</button>
+            <button *ngIf="!user.is_bannish" class="btn btn-danger" (click)="banishUser(user.id)">Bannir</button>
+            <button *ngIf="user.is_bannish" class="btn btn-outline-danger" (click)="activateUser(user.id)">Réactiver</button>
+            <button class="btn btn-primary" (click)="openRoleModal(user)">Rôle</button>
+            <button class="btn btn-info" (click)="openTitreModal(user)">Titre</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal pour attribuer un rôle -->
+<div class="modal fade" id="roleModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Attribuer un rôle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <select class="form-select" [(ngModel)]="selectedRoleId">
+          <option *ngFor="let role of roles" [value]="role.id">{{ role.nom }}</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" (click)="assignRole()">Attribuer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal pour attribuer un titre -->
+<div class="modal fade" id="titreModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Attribuer un titre</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <select class="form-select" [(ngModel)]="selectedTitreId">
+          <option *ngFor="let titre of titres" [value]="titre.id">{{ titre.nom }}</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" (click)="assignTitre()">Attribuer</button>
+      </div>
+    </div>
+  </div>
+</div>

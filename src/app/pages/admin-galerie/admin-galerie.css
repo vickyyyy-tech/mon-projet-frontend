@@ -1,0 +1,9 @@
+/* Grille responsive déjà gérée par Bootstrap */
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 120px !important;
+  }
+  .modal-dialog {
+    margin: 0.5rem;
+  }
+}

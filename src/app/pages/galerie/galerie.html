@@ -1,0 +1,40 @@
+<div class="container-fluid px-0">
+
+  <div class="page-header mb-4">
+    <h1 class="display-6 fw-bold text-primary">Galerie</h1>
+    <p class="text-secondary">Découvrez les moments forts...</p>
+    <hr class="my-4">
+  </div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ error }}
+  </div>
+
+  <!-- Contenu -->
+  <div *ngIf="!loading && !error">
+    <!-- Aucune image -->
+    <div *ngIf="galerie.length === 0" class="text-center py-5">
+      <i class="bi bi-image" style="font-size: 4rem;"></i>
+      <h3>Aucune image</h3>
+      <p class="text-muted">Aucune image n'est disponible pour le moment. Revenez plus tard.</p>
+    </div>
+
+    <div *ngIf="galerie.length > 0" class="row g-4">
+      <div *ngFor="let item of galerie; let i = index" class="col-md-6 col-lg-4" [style.--index]="i">
+        <div class="card h-100 shadow-sm border-0">
+          <img [src]="getImageUrl(item.chemin)" *ngIf="item.chemin" class="card-img-top" alt="{{ item.nom }}" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary">{{ item.nom }}</h5>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,198 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+      <!-- Message de succès -->
+      <div *ngIf="successMessage" class="alert alert-success" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+      </div>
+
+      <!-- Spinner de chargement -->
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+          <span class="visually-hidden">Chargement...</span>
+        </div>
+      </div>
+
+      <!-- Carte de profil -->
+      <div *ngIf="!loading && user" class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white py-4" style="border-radius: 0.5rem 0.5rem 0 0;">
+          <div class="d-flex flex-column flex-sm-row align-items-center text-center text-sm-start">
+
+            <div class="bg-white text-primary rounded-circle d-flex align-items-center justify-content-center mb-3 mb-sm-0 me-sm-3" style="width: 70px; height: 70px; font-size: 2rem; font-weight: bold;">
+              {{ user.prenom?.charAt(0) }}{{ user.nom?.charAt(0) }}
+            </div>
+            <div>
+              <h2 class="h3 mb-1">{{ user.prenom }} {{ user.nom }}</h2>
+              <p class="mb-0 opacity-75"><i class="bi bi-envelope me-2"></i>{{ user.email }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Corps de la carte -->
+        <div class="card-body p-4">
+          <h5 class="text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i>Informations personnelles</h5>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-calendar text-primary me-3 fs-5"></i>
+                <div style="min-width: 0;">
+                  <small class="text-muted d-block">Date de naissance</small>
+                  <span class="text-break">{{ user.date_naissance | date:'dd/MM/yyyy' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-telephone text-primary me-3 fs-5"></i>
+                <div style="min-width: 0;">
+                  <small class="text-muted d-block">Téléphone</small>
+                  <span class="text-break">{{ user.telephone }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-briefcase text-primary me-3 fs-5"></i>
+                <div style="min-width: 0;">
+                  <small class="text-muted d-block">Spécialité</small>
+                  <span class="text-break">{{ user.specialite.nom  }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-center">
+                <i class="bi bi-card-text text-primary me-3 fs-5"></i>
+                <div style="min-width: 0;">
+                  <small class="text-muted d-block">Matricule</small>
+                  <span class="text-break">{{ user.matricule }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <button (click)="toggleEdit()" class="btn btn-outline-primary flex-fill">
+              <i class="bi bi-pencil-square me-2"></i>Modifier
+            </button>
+            <button class="btn btn-outline-secondary flex-fill" (click)="togglePasswordMode()">
+              <i class="bi bi-key me-2"></i>Mot de passe
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Formulaire de modification du mot de passe -->
+      <div *ngIf="!loading && user && passwordMode" class="card shadow-lg border-0 mt-4">
+        <div class="card-body p-4">
+          <h4 class="text-primary mb-4"><i class="bi bi-key me-2"></i>Modifier le mot de passe</h4>
+          <form [formGroup]="passwordForm" (ngSubmit)="onPasswordUpdate()">
+            <div class="mb-3">
+              <label for="current_password" class="form-label">Mot de passe actuel</label>
+              <input type="password" class="form-control" id="current_password" formControlName="current_password"
+                [class.is-invalid]="passwordForm.get('current_password')?.invalid && passwordForm.get('current_password')?.touched">
+              <div *ngIf="passwordForm.get('current_password')?.invalid && passwordForm.get('current_password')?.touched" class="invalid-feedback">
+                Le mot de passe actuel est requis.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="new_password" class="form-label">Nouveau mot de passe</label>
+              <input type="password" class="form-control" id="new_password" formControlName="new_password"
+                [class.is-invalid]="passwordForm.get('new_password')?.invalid && passwordForm.get('new_password')?.touched">
+              <div *ngIf="passwordForm.get('new_password')?.invalid && passwordForm.get('new_password')?.touched" class="invalid-feedback">
+                Le nouveau mot de passe est requis (minimum 8 caractères).
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="confirm_password" class="form-label">Confirmer le nouveau mot de passe</label>
+              <input type="password" class="form-control" id="confirm_password" formControlName="confirm_password"
+                [class.is-invalid]="passwordForm.get('confirm_password')?.invalid && passwordForm.get('confirm_password')?.touched || passwordForm.errors?.['mismatch'] && passwordForm.get('confirm_password')?.touched">
+              <div *ngIf="passwordForm.get('confirm_password')?.invalid && passwordForm.get('confirm_password')?.touched" class="invalid-feedback">
+                La confirmation du mot de passe est requise.
+              </div>
+              <div *ngIf="passwordForm.errors?.['mismatch'] && passwordForm.get('confirm_password')?.touched" class="invalid-feedback">
+                Les mots de passe ne correspondent pas.
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <button type="submit" class="btn btn-primary flex-fill" [disabled]="passwordForm.invalid">
+                <i class="bi bi-check-lg me-2"></i>Enregistrer
+              </button>
+              <button type="button" class="btn btn-secondary flex-fill" (click)="togglePasswordMode()">
+                <i class="bi bi-x-lg me-2"></i>Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- Formulaire de modification -->
+       <div *ngIf="!loading && user && editMode" class="card shadow-lg border-0">
+        <div class="card-body p-4">
+          <h4 class="text-primary mb-4"><i class="bi bi-pencil-square me-2"></i>Modifier le profil</h4>
+          <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+            <div class="mb-3">
+              <label for="prenom" class="form-label">Prénom</label>
+              <input type="text" class="form-control" id="prenom" formControlName="prenom"
+                [class.is-invalid]="editForm.get('prenom')?.invalid && editForm.get('prenom')?.touched">
+              <div *ngIf="editForm.get('prenom')?.invalid && editForm.get('prenom')?.touched" class="invalid-feedback">
+                Le prénom est requis.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="nom" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="nom" formControlName="nom"
+                [class.is-invalid]="editForm.get('nom')?.invalid && editForm.get('nom')?.touched">
+              <div *ngIf="editForm.get('nom')?.invalid && editForm.get('nom')?.touched" class="invalid-feedback">
+                Le nom est requis.
+              </div>
+            </div>
+
+             <div class="mb-3">
+              <label for="date_naissance" class="form-label">Date de naissance</label>
+              <input type="date" class="form-control" id="date_naissance" formControlName="date_naissance"
+                [class.is-invalid]="editForm.get('date_naissance')?.invalid && editForm.get('date_naissance')?.touched">
+              <div *ngIf="editForm.get('date_naissance')?.invalid && editForm.get('date_naissance')?.touched" class="invalid-feedback">
+                La date de naissance est requise.
+              </div>
+            </div>
+
+             <div class="mb-3">
+              <label for="telephone" class="form-label">Téléphone</label>
+              <input type="text" class="form-control" id="telephone" formControlName="telephone"
+                [class.is-invalid]="editForm.get('telephone')?.invalid && editForm.get('telephone')?.touched">
+              <div *ngIf="editForm.get('telephone')?.invalid && editForm.get('telephone')?.touched" class="invalid-feedback">
+                Le téléphone est requis.
+              </div>
+            </div>
+
+             <div class="mb-3">
+              <label for="specialite_id" class="form-label">Spécialité</label>
+              <select class="form-select" id="specialite_id" formControlName="specialite_id"
+                [class.is-invalid]="editForm.get('specialite_id')?.invalid && editForm.get('specialite_id')?.touched">
+                <option value="" disabled selected>Sélectionnez une spécialité</option>
+                <option *ngFor="let spec of specialites" [value]="spec.id">{{ spec.nom }}</option>
+              </select>
+              <div *ngIf="editForm.get('specialite_id')?.invalid && editForm.get('specialite_id')?.touched" class="invalid-feedback">
+                La spécialité est requise.
+              </div>
+             </div>
+             <div class="d-flex gap-3">
+              <button type="submit" class="btn btn-primary flex-fill" [disabled]="editForm.invalid">
+                <i class="bi bi-check-lg me-2"></i>Enregistrer
+              </button>
+              <button type="button" class="btn btn-secondary flex-fill" (click)="toggleEdit()">
+                <i class="bi bi-x-lg me-2"></i>Annuler
+              </button>
+             </div>
+          </form>
+
+        </div>
+
+       </div>
+    </div>
+  </div>
+</div>

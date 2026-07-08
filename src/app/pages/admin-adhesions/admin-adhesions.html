@@ -1,0 +1,77 @@
+<div class="container py-4">
+  <h1 class="text-primary mb-4">Gestion des adhésions</h1>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Rechercher par nom, prénom ou email..." [(ngModel)]="searchTerm">
+    </div>
+  </div>
+
+  <!-- Tableau des demandes -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Date de naissance</th>
+          <th>Spécialité</th>
+          <th>Statut</th>
+          <th>Fichiers</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+  <tr *ngFor="let adhesion of filteredAdhesions">
+    <td data-label="ID">{{ adhesion.id }}</td>
+    <td data-label="Nom">{{ adhesion.nom }}</td>
+    <td data-label="Prénom">{{ adhesion.prenom }}</td>
+    <td data-label="Email">{{ adhesion.email }}</td>
+    <td data-label="Téléphone">{{ adhesion.telephone }}</td>
+    <td data-label="Date de naissance">{{ (adhesion.date_naissance | date:'dd/MM/yyyy' )|| '-'}}</td>
+    <td data-label="Spécialité">{{ specialitesMap[adhesion.specialite]|| '-' }}</td>
+    <td data-label="Statut">
+      <span *ngIf="adhesion.is_accepted === 0 && adhesion.is_reject === 0" class="badge bg-warning text-dark">En attente</span>
+      <span *ngIf="adhesion.is_accepted === 1" class="badge bg-success">Acceptée</span>
+      <span *ngIf="adhesion.is_reject === 1" class="badge bg-danger">Rejetée</span>
+    </td>
+    <td data-label="Fichiers">
+      <button class="btn btn-sm btn-info" (click)="openFilesModal(adhesion)">Voir fichiers</button>
+    </td>
+    <td data-label="Actions" class="actions-cell">
+      <div class="btn-group btn-group-sm" *ngIf="adhesion.is_accepted === 0 && adhesion.is_reject === 0">
+        <button class="btn btn-success" (click)="acceptAdhesion(adhesion.id)">Accepter</button>
+        <button class="btn btn-danger" (click)="rejectAdhesion(adhesion.id)">Rejeter</button>
+      </div>
+    </td>
+  </tr>
+</tbody>
+    </table>
+  </div>
+  <!-- Modal pour afficher les fichiers -->
+<div class="modal fade" id="filesModal" tabindex="-1" aria-labelledby="filesModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="filesModalLabel">Fichiers de {{ selectedAdhesion?.prenom }} {{ selectedAdhesion?.nom }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li *ngFor="let file of selectedFiles" class="list-group-item">
+            <a [href]="getFileUrl(file.url)" target="_blank">{{ file.name}}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

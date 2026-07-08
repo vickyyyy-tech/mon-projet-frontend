@@ -1,0 +1,90 @@
+/* Animation d’apparition des cartes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header h1 {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+}
+.page-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #1e3a8a);
+  border-radius: 2px;
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  animation-delay: calc(var(--index, 0) * 0.05s);
+  opacity: 0; /* initialement invisible, l'animation le rend visible */
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2) !important;
+}
+
+.card-img-top {
+  transition: transform 0.5s ease;
+  height: 200px;
+  object-fit: cover;
+}
+.card:hover .card-img-top {
+  transform: scale(1.03);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  transition: color 0.2s ease;
+}
+.card:hover .card-title {
+  color: #3b82f6 !important;
+}
+
+/* Message "Aucune image" */
+.text-center i.bi-image {
+  color: #6c757d;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+}
+.text-center h3 {
+  font-weight: 300;
+  color: #495057;
+  margin-top: 1rem;
+}
+.text-center p {
+  color: #6c757d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  .page-header p {
+    font-size: 1rem;
+  }
+  .card-title {
+    font-size: 1rem;
+  }
+  .card-img-top {
+    height: 160px;
+  }
+}

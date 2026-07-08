@@ -1,0 +1,76 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Messages reçus</h1>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Rechercher par nom, email ou sujet..." [(ngModel)]="searchTerm">
+    </div>
+  </div>
+
+  <!-- Tableau des messages -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>Sujet</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let msg of filteredMessages">
+          <td data-label="ID">{{ msg.id }}</td>
+          <td data-label="Nom">{{ msg.nom }}</td>
+          <td data-label="Email">{{ msg.email }}</td>
+          <td data-label="Sujet">{{ msg.sujet }}</td>
+          <td data-label="Date">{{ msg.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-info" (click)="openMessageModal(msg)">
+                <i class="bi bi-eye"></i>
+              </button>
+              <button class="btn btn-outline-danger" (click)="deleteMessage(msg.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredMessages.length === 0">
+          <td colspan="6" class="text-center">Aucun message trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal pour afficher le message complet -->
+<div class="modal fade" id="messageModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Message de {{ selectedMessage?.nom }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Email :</strong> {{ selectedMessage?.email }}</p>
+        <p><strong>Sujet :</strong> {{ selectedMessage?.sujet }}</p>
+        <p><strong>Message :</strong></p>
+        <p>{{ selectedMessage?.message }}</p>
+        <p class="text-muted"><small>Reçu le {{ selectedMessage?.created_at | date:'dd/MM/yyyy HH:mm' }}</small></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>

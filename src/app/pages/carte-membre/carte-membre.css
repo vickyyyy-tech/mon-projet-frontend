@@ -1,0 +1,43 @@
+/* Animation d’entrée */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Bouton danger */
+.btn-outline-danger {
+  transition: all 0.2s ease;
+}
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Bouton principal */
+.btn-primary {
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+  border: none;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem !important;
+  }
+  .fs-5 {
+    font-size: 1rem !important;
+  }
+  .display-4 {
+    font-size: 2rem;
+  }
+}

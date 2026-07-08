@@ -1,0 +1,104 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Gestion des contacts (footer)</h1>
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="bi bi-plus-lg me-2"></i>Nouveau contact
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Tableau -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+         <tr>
+          <th>ID</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Adresse</th>
+          <th>Actions</th>
+         </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contact of contacts">
+          <td data-label="ID">{{ contact.id }}</td>
+          <td data-label="Email">{{ contact.email }}</td>
+          <td data-label="Téléphone">{{ contact.telephone }}</td>
+          <td data-label="Adresse">{{ contact.adresse }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" (click)="openEditModal(contact)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-outline-danger" (click)="deleteContact(contact.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="contacts.length === 0">
+          <td colspan="5" class="text-center">Aucun contact trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email *</label>
+            <input type="email" class="form-control" formControlName="email">
+            <div *ngIf="email?.invalid && email?.touched" class="text-danger">
+              L'email est requis.
+            </div>
+          </div>
+
+          <!-- Téléphone -->
+          <div class="mb-3">
+            <label class="form-label">Téléphone *</label>
+            <input type="text" class="form-control" formControlName="telephone">
+            <div *ngIf="telephone?.invalid && telephone?.touched" class="text-danger">
+              Le téléphone est requis.
+            </div>
+          </div>
+
+          <!-- Adresse -->
+          <div class="mb-3">
+            <label class="form-label">Adresse *</label>
+            <input type="text" class="form-control" formControlName="adresse">
+            <div *ngIf="adresse?.invalid && adresse?.touched" class="text-danger">
+              L'adresse est requise.
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="contactForm.invalid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isSubmitting ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

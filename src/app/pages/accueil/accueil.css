@@ -1,0 +1,93 @@
+/* Hero section */
+.hero-section {
+  background: linear-gradient(135deg, #296aca 0%, #3e64cc 100%);
+  min-height: 90vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.2) 100%);
+  pointer-events: none;
+}
+
+/* Animations simples */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.animation-delay-1 { animation-delay: 0.2s; }
+.animation-delay-2 { animation-delay: 0.4s; }
+
+/* Effet hover sur les cartes */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1rem 2rem rgba(0,0,0,0.1) !important;
+}
+
+/* Section mission */
+.mission-section .card {
+  transition: all 0.3s;
+}
+.mission-section .card:hover {
+  transform: scale(1.02);
+}
+
+/* Section CTA */
+.cta-section {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: white;
+}
+.cta-section .btn-primary {
+  background-color: white;
+  color: #1e3a8a;
+  border: none;
+}
+.cta-section .btn-primary:hover {
+  background-color: #f8f9fa;
+  color: #0a2b5e;
+}
+.cta-section .btn-outline-primary {
+  border-color: white;
+  color: white;
+}
+.cta-section .btn-outline-primary:hover {
+  background-color: white;
+  color: #1e3a8a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: 70vh;
+  }
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  .hero-section .lead {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,74 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Gestion de la galerie</h1>
+    <button class="btn btn-primary" (click)="openUploadModal()">
+      <i class="bi bi-upload me-2"></i>Uploader des fichiers
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Spinner -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Grille des médias -->
+  <div *ngIf="!loading" class="row g-4">
+    <div *ngFor="let item of mediaList" class="col-6 col-md-4 col-lg-3">
+      <div class="card h-100 shadow-sm border-0">
+        <img *ngIf="isImage(item.chemin)" [src]="getFileUrl(item.chemin)" class="card-img-top" alt="{{ item.nom }}" style="height: 150px; object-fit: cover;">
+        <video *ngIf="!isImage(item.chemin)" controls class="card-img-top" style="height: 150px;">
+          <source [src]="getFileUrl(item.chemin)" type="video/mp4">
+          Votre navigateur ne supporte pas la vidéo.
+        </video>
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <span class="text-truncate">{{ item.nom }}</span>
+          <button class="btn btn-sm btn-outline-danger" (click)="deleteMedia(item.id)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="mediaList.length === 0" class="col-12 text-center py-5">
+      <i class="bi bi-images" style="font-size: 4rem; color: #6c757d;"></i>
+      <h3 class="fw-light text-secondary mt-3">Aucun média dans la galerie</h3>
+      <p class="text-muted">Uploadez des images ou vidéos pour les afficher ici.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal d'upload -->
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Uploader des fichiers</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label">Sélectionnez des fichiers (images/vidéos)</label>
+          <input type="file" class="form-control" (change)="onFilesSelected($event)" multiple accept="image/*,video/*">
+        </div>
+        <div *ngIf="selectedFiles.length" class="mt-2">
+          <p>Fichiers sélectionnés :</p>
+          <ul>
+            <li *ngFor="let file of selectedFiles">{{ file.name }} ({{ (file.size / 1024).toFixed(0) }} Ko)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+        <button type="button" class="btn btn-primary" (click)="uploadFiles()" [disabled]="!selectedFiles.length || isUploading">
+          <span *ngIf="isUploading" class="spinner-border spinner-border-sm me-2"></span>
+          {{ isUploading ? 'Upload...' : 'Uploader' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

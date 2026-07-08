@@ -1,0 +1,118 @@
+<div class="container py-2 py-sm-3 py-md-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+      <div class="card shadow border-0">
+        <div class="card-body p-3 p-sm-4 p-md-5">
+          <h2 class="text-center text-primary mb-4">Inscription</h2>
+
+          <!-- Message d'erreur -->
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+          </div>
+            
+          <!-- Formulaire -->
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Prénom -->
+            <div class="mb-3">
+              <label for="prenom" class="form-label">Prénom</label>
+              <input type="text" class="form-control" id="prenom" formControlName="prenom"
+                [class.is-invalid]="prenom?.invalid && prenom?.touched">
+              <div *ngIf="prenom?.invalid && prenom?.touched" class="invalid-feedback">
+                Le prénom est requis.
+              </div>
+            </div>
+
+            <!-- Nom -->
+            <div class="mb-3">
+              <label for="nom" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="nom" formControlName="nom"
+                [class.is-invalid]="nom?.invalid && nom?.touched">
+              <div *ngIf="nom?.invalid && nom?.touched" class="invalid-feedback">
+                Le nom est requis.
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Adresse email</label>
+              <input type="email" class="form-control" id="email" formControlName="email"
+                [class.is-invalid]="email?.invalid && email?.touched">
+              <div *ngIf="email?.invalid && email?.touched" class="invalid-feedback">
+                <span *ngIf="email?.errors?.['required']">L'email est requis.</span>
+                <span *ngIf="email?.errors?.['email']">Format d'email invalide.</span>
+              </div>
+            </div>
+
+            <!-- Date de naissance -->
+            <div class="mb-3">
+              <label for="date_naissance" class="form-label">Date de naissance</label>
+              <input type="date" class="form-control" id="date_naissance" formControlName="date_naissance"
+                [class.is-invalid]="date_naissance?.invalid && date_naissance?.touched">
+              <div *ngIf="date_naissance?.invalid && date_naissance?.touched" class="invalid-feedback">
+                La date de naissance est requise.
+              </div>
+            </div>
+
+            <!-- Téléphone -->
+            <div class="mb-3">
+              <label for="telephone" class="form-label">Téléphone</label>
+              <input type="text" class="form-control" id="telephone" formControlName="telephone"
+                [class.is-invalid]="telephone?.invalid && telephone?.touched">
+              <div *ngIf="telephone?.invalid && telephone?.touched" class="invalid-feedback">
+                Le téléphone est requis.
+              </div>
+              <div *ngIf="telephone?.errors?.['pattern']" class="invalid-feedback">
+                   Le téléphone ne doit contenir que des chiffres.
+              </div>
+            </div>
+
+            <!-- Spécialité -->
+            <div class="mb-3">
+              <label for="specialite_id" class="form-label">Spécialité</label>
+              <select class="form-select" id="specialite_id" formControlName="specialite_id"
+                [class.is-invalid]="specialite_id?.invalid && specialite_id?.touched">
+                <option value="" disabled selected>Choisissez une spécialité</option>
+                <option *ngFor="let spec of specialites" [value]="spec.id">{{ spec.nom }}</option>
+              </select>
+              <div *ngIf="specialite_id?.invalid && specialite_id?.touched" class="invalid-feedback">
+                La spécialité est requise.
+              </div>
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+              <input type="password" class="form-control" id="password" formControlName="password"
+                [class.is-invalid]="password?.invalid && password?.touched">
+              <div *ngIf="password?.invalid && password?.touched" class="invalid-feedback">
+                <span *ngIf="password?.errors?.['required']">Le mot de passe est requis.</span>
+                <span *ngIf="password?.errors?.['minlength']">Minimum 8 caractères.</span>
+              </div>
+            </div>
+
+            <!-- Confirmation mot de passe -->
+            <div class="mb-4">
+              <label for="password_confirmation" class="form-label">Confirmer le mot de passe</label>
+              <input type="password" class="form-control" id="password_confirmation" formControlName="password_confirmation"
+                [class.is-invalid]="registerForm.errors?.['mismatch'] && password_confirmation?.touched">
+              <div *ngIf="registerForm.errors?.['mismatch'] && password_confirmation?.touched" class="invalid-feedback">
+                Les mots de passe ne correspondent pas.
+              </div>
+            </div>
+
+            <!-- Bouton d'inscription -->
+            <button type="submit" class="btn btn-primary w-100 py-2" [disabled]="registerForm.invalid || isloading">
+              <span *ngIf="isloading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isloading ? 'Inscription en cours...' : 'S\'inscrire' }}
+            </button>
+          </form>
+
+          <!-- Lien vers connexion -->
+          <p class="text-center mt-3">
+            Déjà un compte ? <a routerLink="/login" class="text-primary text-decoration-none">Connectez-vous</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,69 @@
+<div class="container py-4">
+  <a routerLink="/faq" class="btn btn-outline-primary mb-4">
+    <i class="bi bi-arrow-left me-2"></i>Retour à la FAQ
+  </a>
+
+  <!-- État de chargement -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+  </div>
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+      </div>
+  <!-- Détail de la question -->
+  <div *ngIf="!loading && !errorMessage && question" class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <h2 class="text-primary">{{ question.contenu }}</h2>
+        <small class="text-muted">{{ question.created_at | date:'dd/MM/yyyy HH:mm' }}</small>
+      </div>
+      <p class="text-secondary mt-2">Posté par {{ question.prenom }} {{ question.nom }}</p>
+    </div>
+  </div>
+
+  <!-- Formulaire de réponse -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="card-title text-primary">Votre réponse</h5>
+      <div class="mb-3">
+        <textarea class="form-control" rows="3" [(ngModel)]="newReponseContenu" placeholder="Écrivez votre réponse..."></textarea>
+      </div>
+      <button class="btn btn-primary" (click)="createReponse()" [disabled]="!question || !newReponseContenu.trim()">
+        <i class="bi bi-send me-2"></i>Envoyer
+      </button>
+    </div>
+  </div>
+
+  <!-- Liste des réponses -->
+  <h4 class="display-6 fw-bold text-primary">Réponses</h4>
+  <div *ngIf="reponses.length===0" class="text-center py-4">
+    <p class="text-muted">Aucune réponse pour le moment.</p>
+  </div>
+
+  <div *ngFor="let rep of reponses" class="card shadow-sm border-0 mb-3 ms-{{ rep.reponse_id ? 4 : 0 }}">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start">
+        <p class="card-text">{{ rep.contenu }}</p>
+        <small class="text-muted">{{ rep.created_at | date:'dd/MM/yyyy HH:mm' }}</small>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-2">
+        <small class="text-secondary">Par {{ rep.prenom }} {{ rep.nom }}</small>
+        <div class="d-flex gap-2">
+          <button *ngIf="canDelete(rep)" class="btn btn-outline-danger btn-sm" (click)="deleteReponse(rep.id)">
+            <i class="bi bi-trash"></i>
+          </button>
+          <button class="btn btn-outline-primary btn-sm" (click)="setParentReponse(rep)">
+            <i class="bi bi-reply"></i> Répondre
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

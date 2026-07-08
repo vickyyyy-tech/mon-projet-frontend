@@ -1,0 +1,57 @@
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+          <h2 class="card-title text-center text-primary mb-4">Connexion</h2>
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ errorMessage }}
+          </div>
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="email" class="form-label">Adresse e-mail</label>
+              <input type="email"
+              id="email" formControlName="email"
+              class="form-control"
+              [class.is-invalid]="email?.invalid && email?.touched">
+              <div  *ngIf="email?.invalid && email?.touched" class="invalid-feedback">
+                <span *ngIf="email?.errors?.['required']">
+                  L'adresse e-mail est requise.
+                </span>
+                <span *ngIf="email?.errors?.['email']">
+                  Veuillez entrer une adresse e-mail valide.
+                </span>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label for="password" class="form-label">Mot de passe</label>
+              <input type="password" id="password" formControlName="password" class="form-control"
+              [class.is-invalid]="password?.invalid && password?.touched">
+              <div *ngIf="password?.invalid && password?.touched" class="invalid-feedback">
+                <span *ngIf="password?.errors?.['required']">
+                  Le mot de passe est requis.
+                </span>
+                <span *ngIf="password?.errors?.['minlength']">
+                  Le mot de passe doit comporter au moins 8 caractères.
+                </span>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="loginForm.invalid || isloading">
+              <span *ngIf="isloading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+               {{ isloading ? 'Connexion en cours...' : 'Se connecter' }}
+            </button>
+          </form>
+          <div class="text-center mt-4">
+            <p class="text-secondary">
+              Pas encore de compte ? <a routerLink="/register" class="text-primary text-decoration-none">Inscrivez-vous</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

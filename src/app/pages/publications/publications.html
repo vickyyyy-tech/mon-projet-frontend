@@ -1,0 +1,56 @@
+<div class="container-fluid px-0">
+  <!-- En-tête de la page -->
+  <div class="page-header mb-4">
+    <h1 class="display-6 fw-bold text-primary">Publications</h1>
+    <p class="text-secondary">Découvrez les dernières actualités et articles de la S2M.</p>
+    <hr class="my-4">
+  </div>
+
+  <!-- État de chargement -->
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-3 text-secondary">Chargement des publications...</p>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="error" class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{ error }}
+  </div>
+
+  <!-- Contenu principal : liste vide ou publications -->
+  <div *ngIf="!loading && !error">
+    <!-- Cas où il n'y a aucune publication -->
+    <div *ngIf="publications.length === 0" class="text-center py-5">
+      <div class="mb-4">
+        <i class="bi bi-newspaper" style="font-size: 4rem; color: #6c757d;"></i>
+      </div>
+      <h3 class="fw-light text-secondary">Aucune publication pour le moment</h3>
+      <p class="text-muted">Revenez plus tard, de nouveaux articles seront bientôt disponibles.</p>
+    </div>
+
+    <!-- Grille des publications -->
+    <div *ngIf="publications.length > 0" class="row g-4">
+      <div *ngFor="let pub of publications ; let i = index" class="col-md-6 col-lg-4" [style.--index]="i">
+        <div class="card h-100 shadow-sm border-0">
+          <!-- Image de couverture (si présente) -->
+          <img *ngIf="pub.cover_image" [src]="getImageUrl(pub.cover_image)" class="card-img-top" alt="{{ pub.titre }}" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title text-primary fw-semibold">{{ pub.titre }}</h5>
+            <p class="card-text text-secondary flex-grow-1">
+              {{ (pub.description?.length > 120) ? (pub.description | slice:0:120) + '...' : pub.description }}
+            </p>
+            <a [routerLink]="['/publication', pub.id]" class="btn btn-outline-primary mt-3">
+              Lire la suite →
+            </a>
+          </div>
+          <div class="card-footer bg-white border-0 text-muted small">
+            <i class="bi bi-calendar-event me-1"></i> Publié le {{ pub.date_publication| date:'dd MMMM yyyy' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,120 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Gestion des articles "À propos"</h1>
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="bi bi-plus-lg me-2"></i>Nouvel article
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Rechercher par titre..." [(ngModel)]="searchTerm">
+    </div>
+  </div>
+
+  <!-- Tableau des articles -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+         <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th>Date</th>
+          <th>Actions</th>
+          <th>Image</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let article of filteredArticles">
+          <td data-label="ID">{{ article.id }}</td>
+          <td data-label="Titre">{{ article.titre }}</td>
+          <td data-label="description">{{ article.description }}</td>
+          <td data-label="Type">{{ getTypeName(article.type_id) || '-' }}</td>
+          <td data-label="Date">{{ article.created_at | date:'dd/MM/yyyy' }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <div class="btn-group btn-group-sm" >
+              <button class="btn btn-outline-primary" (click)="openEditModal(article)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-outline-danger" (click)="deleteArticle(article.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+          <td data-label="Image">
+            <img *ngIf="article.photo" [src]="getImageUrl(article.chemin)" style="width: 50px; height: 50px; object-fit: cover;" alt="{{article.photo}}">
+            <span *ngIf="!article.photo">-</span>
+          </td>
+        </tr>
+        <tr *ngIf="filteredArticles.length === 0">
+          <td colspan="6" class="text-center">Aucun article trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal de création/édition -->
+<div class="modal fade" id="articleModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+          <!-- Titre -->
+          <div class="mb-3">
+            <label class="form-label">Titre *</label>
+            <input type="text" class="form-control" formControlName="titre">
+            <div *ngIf="titre?.invalid && titre?.touched" class="text-danger">
+              Le titre est requis.
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description *</label>
+            <textarea rows="5" class="form-control" formControlName="description"></textarea>
+            <div *ngIf="description?.invalid && description?.touched" class="text-danger">
+              La description est requise.
+            </div>
+          </div>
+
+          <!-- Type -->
+          <div class="mb-3">
+            <label class="form-label">Type *</label>
+            <select class="form-select" formControlName="type_id">
+              <option *ngFor="let type of types" [value]="type.id">{{ type.nom }}</option>
+            </select>
+          </div>
+
+          <!-- Image (optionnelle) -->
+          <div class="mb-3">
+            <label class="form-label">Image (optionnelle)</label>
+            <input type="file" class="form-control" (change)="onImageSelected($event)" accept="image/*">
+            <div *ngIf="imagePreview" class="mt-2">
+              <img [src]="imagePreview" style="max-height: 100px;">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="articleForm.invalid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isSubmitting ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

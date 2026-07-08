@@ -1,0 +1,150 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-primary">Gestion des publications</h1>
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <i class="bi bi-plus-lg me-2"></i>Nouvelle publication
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <!-- Barre de recherche -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Rechercher par titre..." [(ngModel)]="searchTerm">
+    </div>
+  </div>
+
+  <!-- Tableau des publications -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Type</th>
+          <th>Statut</th>
+          <th>Portée</th>
+          <th>Date</th>
+          <th>Actions</th>
+          <th>Images</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pub of filteredPublications">
+          <td data-label="ID">{{ pub.id }}</td>
+          <td data-label="Titre">{{ pub.titre }}</td>
+          <td data-label="Type">{{ pub.type_publication_id?.nom || '-' }}</td>
+          <td data-label="Statut">{{ pub.status_id?.nom || '-' }}</td>
+          <td data-label="Portée">{{ pub.portee_id?.nom || '-' }}</td>
+          <td data-label="Date">{{ pub.date_publication| date:'dd/MM/yyyy' }}</td>
+          <td data-label="Actions" class="actions-cell">
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-primary" (click)="openEditModal(pub)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-outline-danger" (click)="deletePublication(pub.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </div>
+          </td>
+          <td data-label="Image">
+          <img *ngIf="pub.cover_image" [src]="getImageUrl(pub.cover_image)" style="width: 50px; height: 50px; object-fit: cover;">
+          <span *ngIf="!pub.cover_image">-</span>
+        </td>
+        </tr>
+        <tr *ngIf="filteredPublications.length === 0">
+          <td colspan="7" class="text-center">Aucune publication trouvée.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal de création/édition -->
+<div class="modal fade" id="publicationModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ modalTitle }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="publicationForm" (ngSubmit)="onSubmit()">
+          <!-- Titre -->
+          <div class="mb-3">
+            <label class="form-label">Titre *</label>
+            <input type="text" class="form-control" formControlName="titre">
+            <div *ngIf="titre?.invalid && titre?.touched" class="text-danger">
+              Le titre est requis.
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label class="form-label">Description *</label>
+            <textarea rows="5" class="form-control" formControlName="description"></textarea>
+            <div *ngIf="description?.invalid && description?.touched" class="text-danger">
+              La description est requise.
+            </div>
+          </div>
+
+          <!-- Type, statut, portée -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Type *</label>
+              <select class="form-select" formControlName="type_publication_id">
+                <option *ngFor="let type of publicationTypes" [value]="type.id">{{ type.nom }}</option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Statut *</label>
+              <select class="form-select" formControlName="status_id">
+                <option *ngFor="let status of statuses" [value]="status.id">{{ status.nom }}</option>
+              </select>
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Portée *</label>
+              <select class="form-select" formControlName="portee_id">
+                <option *ngFor="let portee of portees" [value]="portee.id">{{ portee.nom }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Image de couverture -->
+          <div class="mb-3">
+            <label class="form-label">Image de couverture</label>
+            <input type="file" class="form-control" (change)="onCoverImageSelected($event)" accept="image/*">
+            <div *ngIf="coverImagePreview">
+            <img [src]="coverImagePreview" style="max-height: 100px;">
+          </div>
+          <div *ngIf="!coverImageFile && errorMessage?.includes('image')" class="text-danger">
+            L'image de couverture est requise.
+          </div>
+          </div>
+
+          <!-- Images supplémentaires -->
+          <div class="mb-3">
+            <label class="form-label">Images supplémentaires</label>
+            <input type="file" class="form-control" (change)="onAdditionalImagesSelected($event)" accept="image/*" multiple>
+            <div class="mt-2">
+              <span *ngFor="let img of additionalImagePreviews" class="badge bg-secondary me-1">
+                {{ img.name }}
+              </span>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-primary" [disabled]="publicationForm.invalid || isSubmitting">
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+              {{ isSubmitting ? 'Enregistrement...' : (editingId ? 'Mettre à jour' : 'Créer') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

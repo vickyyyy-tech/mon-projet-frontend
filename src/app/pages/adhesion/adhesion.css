@@ -1,0 +1,45 @@
+/* Styles généraux */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.15) !important;
+}
+
+.form-control, .form-select {
+  transition: all 0.2s ease;
+  border: 1px solid #e2e8f0;
+}
+.form-control:focus, .form-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.btn-primary {
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Animation du spinner (optionnel) */
+.spinner-border {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem !important;
+  }
+  .form-control-lg, .form-select-lg {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  .btn-primary {
+    padding: 0.75rem;
+  }
+}

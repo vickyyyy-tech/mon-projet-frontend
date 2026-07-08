@@ -1,0 +1,160 @@
+/* Animation d’apparition */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  animation: fadeSlideUp 0.4s ease forwards;
+}
+
+/* En-tête */
+.display-6 {
+  font-weight: 700;
+  position: relative;
+  display: inline-block;
+}
+.display-6::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #1e3a8a);
+  border-radius: 2px;
+}
+
+/* Bouton principal */
+.btn-primary {
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+  border: none;
+  border-radius: 2rem;
+  padding: 0.5rem 1.25rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Formulaire de nouvelle question */
+.card:has(.card-title):first-of-type {
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:has(.card-title):first-of-type:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.1) !important;
+}
+.card-title {
+  font-weight: 600;
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+}
+textarea {
+  border-radius: 0.75rem;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.btn-secondary {
+  border-radius: 2rem;
+}
+
+/* Liste des questions */
+.card:not(:first-of-type) {
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: white;
+}
+.card:not(:first-of-type):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.1) !important;
+}
+.card .card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+  border-left: none;
+  padding-left: 0;
+}
+.card .text-muted {
+  font-size: 0.8rem;
+}
+.card-text i {
+  color: #3b82f6;
+}
+.card-text {
+  font-size: 0.9rem;
+}
+
+/* Boutons d’action */
+.btn-outline-primary, .btn-outline-warning, .btn-outline-danger {
+  border-radius: 2rem;
+  padding: 0.25rem 0.75rem;
+  transition: all 0.2s ease;
+}
+.btn-outline-primary:hover {
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+  border-color: transparent;
+  color: white;
+  transform: translateY(-1px);
+}
+.btn-outline-warning:hover {
+  background-color: #eab308;
+  color: white;
+  transform: translateY(-1px);
+}
+.btn-outline-danger:hover {
+  background-color: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Badge du nombre de réponses */
+.card-text .bi-chat-dots {
+  vertical-align: middle;
+}
+
+/* Message "Aucune question" */
+.text-center .bi-question-circle {
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .display-6 {
+    font-size: 1.6rem;
+  }
+  .btn-primary {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+  }
+  .card .card-title {
+    font-size: 1rem;
+  }
+  .btn-sm {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .d-flex.gap-2 {
+    gap: 0.5rem !important;
+  }
+  .btn-outline-primary, .btn-outline-warning, .btn-outline-danger {
+    padding: 0.2rem 0.6rem;
+  }
+}

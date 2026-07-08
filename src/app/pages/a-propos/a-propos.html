@@ -1,0 +1,42 @@
+<div class="hero-section">
+  <div class="container text-center py-5">
+    <h1 class="hero-title">À propos de la S2M</h1>
+    <p class="hero-subtitle">Découvrez l’essence de notre engagement pour les mathématiques</p>
+  </div>
+</div>
+
+<div class="container py-5">
+  <!-- Onglets modernes avec icônes -->
+  <div class="tabs-wrapper">
+    <div class="tabs-container">
+      <button *ngFor="let tab of tabs"
+              class="tab-btn"
+              [class.active]="activeTab === tab.id"
+              (click)="loadSection(tab.id)">
+        <i [class]="tab.icon" class="me-2"></i>
+        <span>{{ tab.label }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- État de chargement -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <!-- Erreur -->
+  <div *ngIf="errorMessage" class="alert alert-danger text-center shadow-sm" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+  </div>
+
+  <!-- Contenu -->
+  <div *ngIf="!loading && !errorMessage && content" class="content-card glass-card">
+    <div class="card-body p-4 p-md-5">
+      <h2 class="content-title">{{ content.titre }}</h2>
+      <div class="text-content">{{ content.description }}</div>
+      <img *ngIf="content.photo" [src]="getImageUrl(content.photo)" class="img-fluid mt-5 rounded-4 shadow-sm" alt="Illustration S2M">
+    </div>
+  </div>
+</div>
